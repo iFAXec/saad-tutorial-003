@@ -1,0 +1,155 @@
+<div class="featured-collection">
+  <div class="container">
+    <h2 class="collection-title">Featured Collection</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://via.placeholder.com/300x300" alt="Product 1">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Product Title</h3>
+          <p class="product-price">$99.99</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://via.placeholder.com/300x300" alt="Product 2">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Product Title</h3>
+          <p class="product-price">$79.99</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://via.placeholder.com/300x300" alt="Product 3">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Product Title</h3>
+          <p class="product-price">$89.99</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://via.placeholder.com/300x300" alt="Product 4">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Product Title</h3>
+          <p class="product-price">$109.99</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+    {
+        "name": "Featured Product",
+        "settings": [
+
+        ],
+        "presets": [
+            {
+                "name": "Featured Product",
+                "settings": {
+                }
+            }
+
+        ]
+    }
+{% endschema %}
+
+
+<style>
+  .featured-collection {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .collection-title {
+    font-size: 32px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .product-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .product-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    color: #333;
+  }
+
+  .product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 15px 0;
+  }
+
+  .add-to-cart {
+    background-color: #000;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .add-to-cart:hover {
+    background-color: #333;
+  }
+</style>

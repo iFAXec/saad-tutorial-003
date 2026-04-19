@@ -1,0 +1,26 @@
+<h3>{{section.settings.text}}</h3>
+
+
+{% schema %}
+  {
+    "name": "Heading",
+    "tag": "section",
+    "class": "heading",
+    "settings": [
+        {
+            "type": "text",
+            "label": "Text",
+            "id": "text",
+            "default":"Hello World"
+        }
+      
+    ],
+    "presets": [
+      {
+        "name": "Heading",
+        "settings": {
+        }
+      }
+    ]
+}
+{% endschema %}
