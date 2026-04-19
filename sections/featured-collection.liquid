@@ -1,59 +1,41 @@
-<div class="featured-collection">
+<section class="featured-collection">
   <div class="container">
-    <h2 class="collection-title">Featured Collection</h2>
+    <h2 class="collection-title">{{section.settings.title}}</h2>
     <div class="products-grid">
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://via.placeholder.com/300x300" alt="Product 1">
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">Product Title</h3>
-          <p class="product-price">$99.99</p>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
 
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://via.placeholder.com/300x300" alt="Product 2">
+      <!-- Product Card 1 -->
+       {% for collection_product in section.settings.featured-collection.products %}
+        <div class="product-card">
+            <div class="product-image">
+            <img src="{{collection_product.featured_image |  image_url: width: 400}}" alt="{{collection_product.title}}">
+            </div>
+            <div class="product-info">
+            <h3 class="product-name">{{collection_product.title}}</h3>
+            <p class="product-price">{{collection_product.price |  money}}</p>
+            <button class="add-to-cart">Add to Cart</button>
+            </div>
         </div>
-        <div class="product-info">
-          <h3 class="product-name">Product Title</h3>
-          <p class="product-price">$79.99</p>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
+    {% endfor %}
 
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://via.placeholder.com/300x300" alt="Product 3">
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">Product Title</h3>
-          <p class="product-price">$89.99</p>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://via.placeholder.com/300x300" alt="Product 4">
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">Product Title</h3>
-          <p class="product-price">$109.99</p>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
     </div>
   </div>
-</div>
+</section>
 
 {% schema %}
     {
         "name": "Featured Product",
         "settings": [
-
+            {
+              "type": "text",
+              "id": "title",
+              "label": "Title",
+              "default": "Featured Collection"
+            },
+            {
+              "type": "collection",
+              "id": "featured-collection",
+              "label": "Collection"
+            }
         ],
         "presets": [
             {
