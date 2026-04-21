@@ -1,0 +1,286 @@
+{{ 'splide.min.css' | asset_url | stylesheet_tag }}
+{{ 'splide.min.js' | asset_url | script_tag }}
+
+<div class="product-container">
+  <!-- Product Gallery -->
+  <div class="product-gallery">
+    <img src="{{product.featured_image | image_url: width:500 }}" alt="{{product.title}}" class="main-image"
+      id="mainImage">
+    <div class="thumbnail-container">
+      {% for media in product.media %}
+      <img src="{{media.preview_image | image_url: width: 80 }}" alt="Thumbnail 1" class="thumbnail"
+        onclick="changeMainImage(this.src)">
+      {% endfor %}
+
+
+    </div>
+  </div>
+
+  <!-- Product Information -->
+  <div class="product-info">
+    <h1 class="product-title">{{product.title}}</h1>
+
+    <div class="product-price">{{product.price | money_with_currency}}</div>
+
+    <div class="product-rating">
+      <span class="stars">★★★★★</span>
+      <span>(125 Reviews)</span>
+    </div>
+
+    <p class="product-description"> Description will be inserted here {{product.description}} </p>
+
+    <div class="product-options">
+      <div class="option-group">
+        <label class="option-label">Size</label>
+        <select class="option-select">
+          <option>Select Size</option>
+          <option>Small</option>
+          <option>Medium</option>
+          <option>Large</option>
+          <option>X-Large</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label">Color</label>
+        <select class="option-select">
+          <option>Select Color</option>
+          <option>Black</option>
+          <option>White</option>
+          <option>Blue</option>
+          <option>Red</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="quantity-selector">
+      <label class="quantity-label">Quantity:</label>
+      <input type="number" class="quantity-input" value="1" min="1">
+    </div>
+
+    <button class="add-to-cart-btn">Add to Cart</button>
+    <button class="wishlist-btn">♡ Add to Wishlist</button>
+
+    <div class="product-meta">
+      <div class="meta-item">
+        <span class="meta-label">SKU:</span> PROD-12345
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Availability:</span> In Stock
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Shipping:</span> Free Shipping on Orders Over $50
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function changeMainImage(imageSrc) {
+    document.getElementById('mainImage').src = imageSrc;
+  }
+</script>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .product-container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-gallery {
+    flex: 1;
+  }
+
+  .main-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .thumbnail-container {
+    display: flex;
+    gap: 10px;
+  }
+
+  .thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .thumbnail:hover {
+    border-color: #333;
+  }
+
+  .product-info {
+    flex: 1;
+  }
+
+  .product-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .product-price {
+    font-size: 24px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 20px;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .stars {
+    color: #ffc107;
+  }
+
+  .product-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+  }
+
+  .product-options {
+    margin-bottom: 25px;
+  }
+
+  .option-group {
+    margin-bottom: 20px;
+  }
+
+  .option-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .option-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .quantity-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .quantity-input {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .add-to-cart-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 10px;
+  }
+
+  .add-to-cart-btn:hover {
+    background-color: #333;
+  }
+
+  .wishlist-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #f5f5f5;
+    color: #000;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .wishlist-btn:hover {
+    background-color: #e8e8e8;
+  }
+
+  .product-meta {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #ddd;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .meta-item {
+    margin-bottom: 10px;
+  }
+
+  .meta-label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  @media (max-width: 768px) {
+    .product-container {
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .main-image {
+      height: 400px;
+    }
+
+    .product-title {
+      font-size: 22px;
+    }
+
+    .product-price {
+      font-size: 20px;
+    }
+  }
+</style>

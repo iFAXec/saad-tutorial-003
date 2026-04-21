@@ -4,18 +4,18 @@
     <div class="products-grid">
 
       <!-- Product Card 1 -->
-       {% for collection_product in section.settings.featured-collection.products %}
+      {% for collection_product in section.settings.featured-collection.products %}
         <div class="product-card">
             <div class="product-image">
-            <img src="{{collection_product.featured_image |  image_url: width: 400}}" alt="{{collection_product.title}}">
+              <img src="{{collection_product.featured_image |  image_url: width: 400}}" alt="{{collection_product.title}}">
             </div>
             <div class="product-info">
-            <h3 class="product-name">{{collection_product.title}}</h3>
-            <p class="product-price">{{collection_product.price |  money}}</p>
-            <button class="add-to-cart">Add to Cart</button>
+              <h3 class="product-name">{{collection_product.title}}</h3>
+              <p class="product-price">{{collection_product.price |  money}}</p>
+              <a href="{{collection_product.url}}" class="view-product">View Product</a>
             </div>
         </div>
-    {% endfor %}
+      {% endfor %}
 
     </div>
   </div>
@@ -119,7 +119,7 @@
     margin: 0 0 15px 0;
   }
 
-  .add-to-cart {
+  .view-product {
     background-color: #000;
     color: white;
     border: none;
@@ -129,9 +129,12 @@
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    text-decoration: none;
+
   }
 
-  .add-to-cart:hover {
+  .view-product:hover {
     background-color: #333;
   }
+
 </style>
